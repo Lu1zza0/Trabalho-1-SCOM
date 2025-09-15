@@ -1,0 +1,692 @@
+/*Cores e fontes*/
+:root {
+    --cor-primaria: #008080;
+    --cor-primaria-escuro: #015757;
+    --cor-primaria-claro: #05adad;
+    --cor-fundo: #f8f9fa;
+    --cor-texto: #333333;
+    --cor-icone: #555;
+    --cor-branco-escuro: #f3f6f4;
+
+    --fonte-corpo: 'Zain', sans-serif;
+    --fonte-titulo: aladin, cursive;
+}
+
+/* --- Reset Básico & Padrões Iniciais --- */
+* {
+  box-sizing: border-box;
+}
+
+/* --- remove a "margem" externa do navegador --- */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f8f9fa;
+}
+
+/*Div que deixa o conteúdo no centro */
+.conteiner{
+    max-width: 1200px;
+    width: 80%;
+    margin: 0 auto;
+}
+
+/*Alinha o header */
+.header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1px 0px;
+}
+
+.login-entrar{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/*Titulo do site */
+#titulo{
+    font-family: var(--fonte-titulo);
+    color: #008080;
+    font-size: 40px;
+    text-decoration: none;
+}
+
+/*Configurações do login e entrar */
+#login-link, #entrar-link {
+  color: white;
+  font-family: var(--fonte-corpo);
+  display: flex;  
+  align-items: center;
+  font-weight: 400;
+
+  font-weight: normal;
+  background-color: var(--cor-primaria);
+  padding: 2px 10px;
+  border-radius: 50px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  font-size: 24px;
+
+  text-decoration: none;
+  -webkit-transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+  -moz-transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+  -o-transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+/*icone de login e entrar*/
+.login-entrar .material-symbols-outlined {
+    margin-right: 6px;
+    font-size: 28px; 
+    vertical-align: middle; 
+    font-variation-settings: 'wght' 300;
+
+}
+
+/*Hover do link */
+#login-link:hover, #login-link:focus, 
+#entrar-link:hover, #entrar-link:focus{
+  -webkit-transform: translateY(-3px);
+  -moz-transform: translateY(-3px);
+  -o-transform: translateY(-3px);
+  transform: translateY(-3px); 
+  box-shadow: 0 5px 10px rgba(0,0,0,0.25); 
+}
+
+/*texto da div de busca*/
+#texto{
+    font-family: var(--fonte-corpo);
+    font-weight: 700;
+    font-size: 40px;
+    color: var(--cor-texto);
+}
+
+/*form da barra de busca */
+.barra-de-busca {
+    display: flex;
+    align-items: center;
+
+    background-color: white;
+    border-radius: 50px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    
+    height: 65px;
+    padding: 0 10px;
+    overflow: hidden;
+
+    padding: 5px 20px;
+
+    transition: filter 0.3s ease;
+}
+
+/*Aplica estilo aos campos da busca (destino, datas e hospedes) */
+.busca{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex: 1;
+  padding: 0px 8px;
+  border: 2px solid transparent;
+  border-radius: 25px;
+  background: none;
+  cursor: pointer;
+
+  background-color: white;
+
+  height: 100%;
+  box-sizing: border-box;
+
+  transition: background-color 0.3s ease-in-out;
+}
+
+/*Efeito de hover dos campos da busca */
+.busca:hover {
+  background-color: var(--cor-branco-escuro);
+}
+
+/*alinha os textos dos campos da busca em forma de coluna*/
+.coluna-texto {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    margin-left: 10px;
+    gap: 0px;
+    justify-content: left;
+    align-items: flex-start;
+}
+
+/*icone dos campos da busca*/
+.busca .material-symbols-outlined {
+    font-size: 32px;
+    color: var(--cor-icone);
+    font-variation-settings: 'wght' 400;
+    margin-right: 0px;
+}
+
+/*estilo dos textos grandes (destino, datas e hospedes)*/
+.texto-grande, .texto-grande input, input::placeholder {
+    font-family: var(--fonte-corpo);
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--cor-texto);
+    background: none;
+    border: none;
+    outline: none;      
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+    opacity: 1;
+    text-align: left;
+}
+
+/*iguala o estilo do imput com o estilo dos outros buttons*/
+.coluna-destino input{
+    margin: 0;
+    padding: 0;
+    line-height: 1.1;
+}
+
+/*estilo dos textos pequenos (destino, datas e hospedes)*/
+.texto-pequeno {
+    font-family: var(--fonte-corpo);
+    font-size: 18px;
+    color: var(--cor-texto); 
+    font-weight: bold;
+    margin: 0;
+    padding: 0;
+
+}
+
+/*botao buscar*/
+.botao-busca {
+    background-color: var(--cor-primaria); 
+    color: white;
+    font-weight: bold;
+    font-size: 1.25rem;
+    font-family: var(--fonte-corpo);
+  
+    border: none;
+    border-radius: 50px;
+    padding: 12px 30px;
+    margin: 0px; 
+    cursor: pointer;
+
+    transition: background-color 0.3s ease-in-out;
+}
+
+/* Efeito de hover do botão pesquisar */
+.botao-busca:hover, .botao-busca:focus {
+    background-color: var(--cor-primaria-escuro);
+}
+
+/*ajuste das fontes e bordas do calendario*/
+.flatpickr-calendar {
+    font-family: var(--fonte-corpo);
+    color: var(--cor-texto);
+
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+
+/*---Estilo do seletor de hospedes e quartos (oculto)---*/
+
+.hospedes-modal {
+  position: absolute;
+  top: 250px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  padding: 20px;
+  width: 90%;
+  max-width: 350px;
+  
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+
+  font-family: var(--fonte-corpo);
+  color: var(--cor-texto)
+}
+
+/*Classe que o js vai usar para mostrar */
+.hospedes-modal.ativo {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Estilos internos do seletor */
+.linha-hospedes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+}
+
+.contador {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.btn-contador {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--cor-primaria);
+  background-color: white;
+  color: var(--cor-primaria);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.botao-concluido {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--cor-primaria);
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 1rem;
+}
+
+/* --- Estilo Geral da Seção de anuncios --- */
+.secao-anuncios {
+  max-width: 1200px;
+  margin: 3rem auto;
+  padding: 0 1rem;
+  font-family: var(--fonte-corpo);
+  color: var(--cor-texto);
+  margin-bottom: 0;
+
+}
+
+.secao-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.secao-header h2 {
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+.botao-ver-todos {
+  background-color: var(--cor-primaria);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.35s ease;
+}
+
+.botao-ver-todos:hover {
+  background-color: var(--cor-primaria-escuro);
+}
+
+.carrossel-container{
+  position: relative; 
+}
+
+.botao-carrossel{
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  
+  background-color: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  -webkit-transition: transform 0.2s ease, box-shadow 0.2s ease;
+  -moz-transition: transform 0.2s ease, box-shadow 0.2s ease;
+  -o-transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.botao-carrossel:hover{
+  -webkit-transform: translateY(-50%) scale(1.1);
+  -moz-transform: translateY(-50%) scale(1.1);
+  -o-transform: translateY(-50%) scale(1.1);
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+#botao-anterior {
+  left: -24px; 
+}
+
+#botao-proximo {
+  right: -24px; 
+}
+
+/* --- Estilo dos Cards de Anúncio --- */
+.anuncio-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.anuncio-card {
+  background-color: white;
+  border-radius: 12px;
+  overflow: hidden; 
+  -webkit-transition: transform 0.2s ease-in-out;
+  -moz-transition: transform 0.2s ease-in-out;
+  -o-transition: transform 0.2s ease-in-out;
+  transition: transform 0.2s ease-in-out;
+
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.anuncio-card:hover img{
+  -webkit-transform: scale(1.1);
+  -moz-transform: scale(1.1);
+  -o-transform: scale(1.1);
+  transform: scale(1.1);
+  transition: transform 0.4s ease-in-out;
+  -webkit-transition: transform 0.4s ease-in-out;
+  -moz-transition: transform 0.4s ease-in-out;
+  -o-transition: transform 0.4s ease-in-out;
+}
+
+.anuncio-card img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 3 / 2; 
+  object-fit: cover;
+}
+
+.card-info {
+  padding: 1rem;
+  flex-grow: 1;
+}
+
+.card-info h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.5rem;
+
+  min-height: 3.6rem;
+}
+
+.card-info p {
+  margin: 0;
+  color: #555;
+  font-size: 1.2rem;
+}
+
+.botao-card{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1rem;
+  width: 100%;
+  box-sizing: border-box;
+
+  background-color: var(--cor-primaria-claro);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  text-align: center;
+
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out;
+
+  white-space: nowrap;
+}
+
+.botao-card:hover{
+  background-color: var(--cor-primaria-escuro);
+}
+
+
+
+/* --- Mecanica do carrossel de anuncios (rolagem) --- */
+.carrossel-track {
+  display: flex;
+  gap: 1rem;     
+  
+  overflow-x: auto;
+  scroll-snap-type: x mandatory; 
+
+  -webkit-overflow-scrolling: touch; 
+
+  scrollbar-width: none; 
+}
+
+.carrossel-track::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+
+/* --- Controle de Tamanho e Alinhamento dos Itens --- */
+.anuncio-link {
+  flex: 0 0 80%;
+  scroll-snap-align: start;
+}
+
+/* --- Estilos do Rodape --- */
+.rodape{
+  background-color: #24262b;
+  color: #ffffff;
+  padding: 30px 0;
+  margin-top: 4rem;
+}
+
+.conteiner-rodape{
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-family: var(--fonte-corpo);
+  max-width: 1200px;
+  width: 80%;
+  margin: 0 auto;
+}
+
+.primeira-linha{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-rodape a {
+  font-family: var(--fonte-titulo);
+  font-size: 2.5rem;
+  color: var(--cor-primaria);
+  text-decoration: none;
+}
+
+.redes-sociais{
+  display: flex;
+  gap: 12px;
+}
+
+.redes-sociais a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: transparent;
+  color: var(--cor-primaria);
+
+  transition: transform 0.3s ease;
+}
+
+.redes-sociais a i {
+  font-size: 1.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.redes-sociais a:hover{
+  -webkit-transform: scale(1.1); 
+  -moz-transform: scale(1.1);    
+  -o-transform: scale(1.1); 
+  transform: scale(1.1)
+}
+
+.base-rodape{
+  text-align: center;
+  padding-top: 20px;
+  margin-top: 20px;
+  border-top: 1px solid #444;
+  font-size: 0.9rem;
+  color: #bbbbbb;
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    gap: 15px;    
+    padding: 15px 0;
+  }
+
+  #titulo {
+    font-size: 32px;
+  }
+
+  #texto {
+    font-size: 28px;
+    text-align: center;
+  }
+
+  .barra-de-busca {
+    flex-direction: column; 
+    height: auto;          
+    border-radius: 25px;   
+    padding: 15px;
+    gap: 10px;             
+  }
+
+  .busca {
+    width: 100%;        
+    justify-content: flex-start;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+  }
+
+  .botao-busca {
+    width: 100%;  
+    padding: 15px;
+    font-size: 1.1rem;
+  }
+
+  .secao-header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .primeira-linha {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .logo-rodape a {
+    font-size: 2rem;
+  }
+
+  .conteiner-rodape{
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .anuncio-link {
+    flex-basis: 32%; 
+  }
+  
+  .carrossel-track{
+    scroll-snap-type: x mandatory;
+  }
+}
+
+@media (min-width: 1024px) {
+  #titulo {
+    font-size: 36px;
+  }
+
+  #texto {
+    font-size: 32px;
+  }
+
+  .texto-grande, .texto-grande input, input::placeholder {
+    font-size: 16px;
+  }
+
+  .texto-pequeno {
+    font-size: 16px;
+  }
+
+  .botao-busca {
+    padding: 10px 24px;
+    font-size: 1rem;
+  }
+
+  .anuncio-link {
+    flex-basis: 24%; 
+  }
+
+  .carrossel-track{
+    scroll-snap-type: none;
+  }
+}
+
+@media (min-width: 480px) {
+  #titulo {
+    font-size: 28px; 
+  }
+  
+  #texto {
+    font-size: 24px;
+  }
+  
+  .card-info h3 {
+    font-size: 1.3rem;
+  }
+  
+  .login-entrar {
+    gap: 5px; 
+  }
+  
+  #login-link, #entrar-link {
+    font-size: 20px;
+  }
+}
+
+:is(a, button, input):focus-visible {
+  outline: 3px solid var(--cor-primaria-claro);
+  outline-offset: 2px;
+  border-radius: 6px;
+}

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Califórnia Hotéis - Such lovely place</title>
+        <link rel="stylesheet" href="index.css">
+
+        <!--link do simbolo de login--> 
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"> 
+        
+        <!--Fontes do google-->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Aladin&family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&display=swap" rel="stylesheet"> 
+
+        <!--Fontes do font aweasome-->
+        <script src="https://kit.fontawesome.com/dbc72e5453.js" crossorigin="anonymous"></script>
+
+        <!--Flatpickr-->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+        <script src="https://npmcdn.com/flatpickr/dist/l10n/pt.js"></script>
+        <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/material_green.css">
+
+    </head>
+    <body>
+        <div class="conteiner">
+            <header>
+                <div class="header">
+                    <h1 id="titulo"><a href="index.html" style="color: inherit; text-decoration: none">Califórnia Hotéis</a></h1>
+                    <div class="login-entrar">
+                        <a href="login.html" id="login-link">
+                            <span class="material-symbols-outlined">account_circle</span>
+                            Login
+                        </a>
+                        <a href="entrar.html" id="entrar-link"><span class="material-symbols-outlined">login</span>Entrar</a>
+                    </div>
+                </div>
+            </header>
+            <main>
+                <!--Texto antes da busca-->
+                <h3 id="texto">Encontre o espaço ideal para você</h3>
+                <!--Barra de busca-->
+                <form class="barra-de-busca">
+                    <!--Destinho (1º segmento da barra de busca)-->
+                    <div class="busca">
+                        <span class="material-symbols-outlined">search</span>
+                        <div class="coluna-texto">
+                            <label class="texto-pequeno" for="destino">Destino</label>
+                            <input class="texto-grande" type="text" id="destino" name="destino" placeholder="Para onde?" maxlength="80">
+                        </div>
+                    </div>
+                    <!--Datas (2º segmento da barra de busca)-->
+                    <div class="busca">
+                        <span class="material-symbols-outlined">calendar_month</span>
+                        <div class="coluna-texto">
+                            <label class="texto-pequeno" for="seletor-data">Entrada/Saída</label>
+                            <input class="texto-grande" type="text" id="seletor-data" name="datas" placeholder="Selecionar datas" readonly>
+                        </div>
+                    </div>
+                    <!--Hóspedes e quartos (3º segmento da barra de busca)-->
+                    <button type="button" class="busca" id="botao-hospedes">
+                        <span class="material-symbols-outlined">group</span>
+                        <span class="coluna-texto">
+                            <span class="texto-pequeno">Hóspedes e quartos</span>
+                            <span class="texto-grande" id="texto-hospedes">2 hóspedes, 1 quarto</span>
+                        </span>                           
+                    </button> 
+                    <button type="submit" class="botao-busca">Buscar</button>
+                </form>
+
+                <!-- Modal de hóspedes e quartos (inicialmente oculto)-->
+                <div id="hospedes-modal" class="hospedes-modal" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-hospedes">
+                <div class="linha-hospedes">
+                    <span>Adultos</span>
+                    <div class="contador">
+                        <button type="button" class="btn-contador" data-action="decrease" data-target="adultos">-</button>
+                        <span id="adultos-count">2</span>
+                        <button type="button" class="btn-contador" data-action="increase" data-target="adultos">+</button>
+                    </div>
+                </div>
+                <div class="linha-hospedes">
+                    <span>Crianças</span>
+                    <div class="contador">
+                        <button type="button" class="btn-contador" data-action="decrease" data-target="criancas">-</button>
+                        <span id="criancas-count">0</span>
+                        <button type="button" class="btn-contador" data-action="increase" data-target="criancas">+</button>
+                    </div>
+                </div>
+                <div class="linha-hospedes">
+                    <span>Quartos</span>
+                    <div class="contador">
+                        <button type="button" class="btn-contador" data-action="decrease" data-target="quartos">-</button>
+                        <span id="quartos-count">1</span>
+                        <button type="button" class="btn-contador" data-action="increase" data-target="quartos">+</button>
+                    </div>
+                </div>
+                <button type="button" id="botao-concluido-hospedes" class="botao-concluido">Concluído</button>
+            </div>
+
+            <!-- Campos ocultos para armazenar os valores dos hóspedes e quartos -->
+            <form>
+                <input type="hidden" id="adultos-input" name="adultos" value="2">
+                <input type="hidden" id="criancas-input" name="criancas" value="0">
+                <input type="hidden" id="quartos-input" name="quartos" value="1">
+            </form>
+
+            <!--Seção de anúncios-->
+            <section class="secao-anuncios" aria-labelledby="titulo-anuncios">
+            <header class="secao-header">
+                <h2 id="titulo-anuncios">Ofertas Imperdíveis</h2>
+                <a href="/todos-anuncios.html" class="botao-ver-todos">Ver todos</a>
+            </header>
+            
+            <div class="carrossel-container">
+
+                <button id="botao-anterior" class="botao-carrossel" aria-label="Anúncio anterior">
+                    <span class="material-symbols-outlined">arrow_left</span>
+                </button>
+                
+                <div class="carrossel-track">
+                
+                    <a href="/anuncio-1.html" class="anuncio-link">
+                        <article class="anuncio-card">
+                        <img alt="Vista da varanda de um hotel em copacabana" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2c/29/8e/d6/rooftop-pool.jpg?w=1200&h=-1&s=1">
+                        <div class="card-info">
+                            <h3>Hotel de Luxo em Copacabana</h3>
+                            <p>Diárias a partir de R$ 350,00</p>
+                        </div>
+                        <div class="botao-card">
+                            <span>Ver Oferta</span>
+                            <span class="material-symbols-outlined">chevron_right</span>
+                        </div>
+                        </article>
+                    </a>
+                    
+                    <a href="/anuncio-2.html" class="anuncio-link">
+                        <article class="anuncio-card">
+                        <img alt="vista da pousada charmosa na serra" src="https://media-cdn.tripadvisor.com/media/photo-s/1d/89/f9/0c/suite-mirante.jpg">
+                        <div class="card-info">
+                            <h3>Pousada Charmosa na Serra</h3>
+                            <p>Diárias a partir de R$ 220,00</p>
+                        </div>
+                        <div class="botao-card">
+                            <span>Ver Oferta</span>
+                            <span class="material-symbols-outlined">chevron_right</span>
+                        </div>
+                        </article>
+                    </a>
+
+                    <a href="/anuncio-3.html" class="anuncio-link">
+                        <article class="anuncio-card">
+                        <img src="https://media-cdn.tripadvisor.com/media/photo-s/22/ab/e8/34/piscina-principal.jpg" alt="Resort Paraíso das Águas com praia ao fundo">
+                        <div class="card-info">
+                            <h3>Resort Paraiso das Águas</h3>
+                            <p>Pacotes a partir de R$ 780,00</p>
+                        </div>
+                        <div class="botao-card">
+                            <span>Ver Oferta</span>
+                            <span class="material-symbols-outlined">chevron_right</span>
+                        </div>
+                        </article>
+                    </a>
+
+                    <a href="/anuncio-4.html" class="anuncio-link">
+                        <article class="anuncio-card">
+                        <img alt="Fachada do Metropolitan Plaza Hotel" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/16/d4/bc/f3/metropolitan-hotel.jpg?w=900&h=500&s=1">
+                        <div class="card-info">
+                            <h3>Metropolitan Plaza Hotel</h3>
+                            <p>Diarias a partir de R$ 420,00</p>
+                        </div>
+                        <div class="botao-card">
+                            <span>Ver Oferta</span>
+                            <span class="material-symbols-outlined">chevron_right</span>
+                        </div>
+                        </article>
+                    </a>
+
+                    <a href="/anuncio-5.html" class="anuncio-link">
+                        <article class="anuncio-card">
+                        <img alt="Chalé com vista das cataratas" src="https://q-xx.bstatic.com/xdata/images/xphoto/608x352/45450098.webp?k=99ff43e6b3071cd7f65649c782eea4f12b0505bcad1f03f3f46e67243be2dec6&o=">
+                        <div class="card-info">
+                            <h3>Chalé com Vista das Cataratas</h3>
+                            <p>Pacotes a partir de R$ 360,00</p>
+                        </div>
+                        <div class="botao-card">
+                            <span>Ver Oferta</span>
+                            <span class="material-symbols-outlined">chevron_right</span>
+                        </div>
+                        </article>
+                    </a>
+
+                    <a href="/anuncio-6.html" class="anuncio-link">
+                        <article class="anuncio-card">
+                        <img alt="Resort pé na areia" src="https://latinexclusive.com/sites/default/files/styles/property_banner_gallery_1228x830/public/api_file_downloads/63ae52923134e36618bddec3_1.jpg?itok=jJFjF1I5">
+                        <div class="card-info">
+                            <h3>Resort Pé na Areia</h3>
+                            <p>Pacotes a partir de R$ 410,00</p>
+                        </div>
+                        <div class="botao-card">
+                            <span>Ver Oferta</span>
+                            <span class="material-symbols-outlined">chevron_right</span>
+                        </div>
+                        </article>
+                    </a>
+                </div>
+
+                <button id="botao-proximo" class="botao-carrossel" aria-label="Próximo anúncio">
+                    <span class="material-symbols-outlined">arrow_right</span>
+                </button>
+
+            </div>
+            </section>
+            
+            </main>
+        </div>
+
+        <!--Rodapé da pagina-->
+        <footer class="rodape">
+            <div class="conteiner-rodape">
+                
+                <div class="primeira-linha">
+
+                    <div class="logo-rodape">
+                        <h1 class="texto-rodape">
+                            <a href="index.html">Califórnia Hotéis</a>
+                        </h1>
+                    </div>
+
+                    <div class="redes-sociais">
+                        <a id="facebook" href="#" aria-label="Facebook">
+                            <i class="fa-brands fa-square-facebook"></i>    
+                        </a>
+
+                        <a id="twitter" href="#" aria-label="Twitter">
+                            <i class="fa-brands fa-square-x-twitter"></i>
+                        </a>
+
+                        <a id="Instagram" href="#" aria-label="Instagram">
+                            <i class="fa-brands fa-square-instagram"></i>
+                        </a>
+
+                        <a id="linkedin" href="#" aria-label="Linkedin">
+                            <i class="fa-brands fa-square-linkedin"></i>
+                        </a>
+                        
+                        <a id="youtube" href="#" aria-label="YouTube">
+                            <i class="fa-brands fa-square-youtube"></i>
+                        </a>
+                    </div>
+                    
+                </div>
+
+                <div class="base-rodape">
+                    <p>©2025 Califórnia Hotéis. Todos os direitos reservados.</p>
+                </div>
+            </div>
+            
+        </footer>
+
+
+        <script src="index.js"></script>
+    </body>
+</html>
